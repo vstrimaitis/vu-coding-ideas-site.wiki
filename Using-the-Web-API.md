@@ -26,7 +26,7 @@ Some things to be noted:
 * Get all posts in a specified page: **`GET /api/Post/InPage/{pageNumber}`**
 * Get information about a specific post: **`GET /api/Post/{id}`**
 * Add a post: **`POST /api/Post`**. JSON body:
-    - `{"AuthorId": "User's id, "PublishDate": "2016-12-05T00:00:00", "Title": "Some title", "Content": "Some content"}`
+    - `{"AuthorId": "User's id", "PublishDate": "2016-12-05T00:00:00", "Title": "Some title", "Content": "Some content"}`
 * Update a post: **`PUT /api/Post`**. JSON body:
     - `{"Id":"post's id", "Title": "New title", "Content": "New content"}`
 * Delete a post: **`DELETE /api/Post/{id}`**
