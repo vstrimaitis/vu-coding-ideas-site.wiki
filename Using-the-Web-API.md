@@ -9,6 +9,7 @@ Some things to be noted:
     - Contains at least one lowercase letter
     - Contains at least one uppercase letter
     - Contains at least one special character
+* A user's proficiency in a programming language (user's skill) can be between `1` and `5`, inclusive.
 
 ## Usage
 
@@ -68,3 +69,10 @@ Some things to be noted:
     - `{ "Id": "user's id", "DateOfBirth": "2000-01-02", "Email": "other@email.com", "Username": "otherUsername", "Password": "Other_password1", "FirstName": "OtherFirst", "LastName": "OtherLast"}`
     - Only the `Id` property is required - others can be supplied as needed
 * Delete a user: **`DELETE /api/User/{id}`**
+
+### User skills
+* Add a new skill: **`POST /api/Skill`**. JSON body:
+    - `{ "UserId": "user's id", "LanguageId": "programming language's id", "Proficiency": 2 }`
+* Update a skill: **`PUT /api/Skill`**. JSON body:
+    - `{ "UserId": "user's id", "LanguageId": "programming language's id", "Proficiency": 4 }`
+* Delete a skill: **`DELETE /api/Skill/{userId}/{languageId}`**
