@@ -3,6 +3,12 @@ This page describes the usage of the web API.
 Some things to be noted:
 * All IDs are of the GUID format (for example `430f1043-9250-4e4e-8f77-2aef475988a4`)
 * A rating can be either `1` or `-1` only
+* A password must fulfill the following requirements:
+    - Is between 8 and 64 (inclusive) characters long
+    - Contains at least one number
+    - Contains at least one lowercase letter
+    - Contains at least one uppercase letter
+    - Contains at least one special character
 
 ## Usage
 
@@ -46,3 +52,19 @@ Some things to be noted:
 * Save a post: **`POST /api/Saved`**. JSON body:
     - `{"UserId": "user's id", "PostId": "post's id"}`
 * Unsave a post: **`DELETE /api/Saved/{userId}/{postId}`**
+
+### Users
+* Get all information about a specific user: **`GET /api/User/{id}`**
+* Get a user's id: **`GET /api/User/Validate/{login}/{password}`**
+    - The `login` can be either the user's email or the username
+* Add a new user: **`POST /api/User`**. JSON body:
+    - `{ "DateOfBirth": "2000-01-01", "Email": "some@email.com", "Username": "someUsername", "Password": "Some_password1", "FirstName": "First", "LastName": "Last"}`
+    - The following properties can be omitted:
+        * `DateOfBirth`
+        * `Username`
+        * `FirstName`
+        * `LastName`
+* Update a user's information: **`PUT /api/User`**. JSON body:
+    - `{ "Id": "user's id", "DateOfBirth": "2000-01-02", "Email": "other@email.com", "Username": "otherUsername", "Password": "Other_password1", "FirstName": "OtherFirst", "LastName": "OtherLast"}`
+    - Only the `Id` property is required - others can be supplied as needed
+* Delete a user: **`DELETE /api/User/{id}`**
