@@ -58,6 +58,7 @@ Some things to be noted:
 * Get all information about a specific user: **`GET /api/User/{id}`**
 * Get a user's id: **`GET /api/User/Validate/{login}/{password}`**
     - The `login` can be either the user's email or the username
+* Get most active posters (the user's with the most posts under their belt): **`GET /api/User/MostActivePosters/{howMany}`**
 * Add a new user: **`POST /api/User`**. JSON body:
     - `{ "DateOfBirth": "2000-01-01", "Email": "some@email.com", "Username": "someUsername", "Password": "Some_password1", "FirstName": "First", "LastName": "Last"}`
     - The following properties can be omitted:
